@@ -1,0 +1,8 @@
+Shared rational cover [204, 2, 293] total 499
+Verified engines: integer
+Root bracket 1e-29, tilt and maximum brackets 1e-26
+PASS interval coverage, strict signs, root and three corruption tests
+Shared rational cover [204, 2, 293] total 499
+Verified engines: integer and Arb
+Root bracket 1e-29, tilt and maximum brackets 1e-26
+PASS interval coverage, strict signs, root and three corruption tests

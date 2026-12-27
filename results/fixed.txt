@@ -1,0 +1,16 @@
+b=-0.25 Q=0.2991504266 geometry=0.1598796809 angular=9.7983150479 mismatch=0.0381284619
+  m      geom.obs   total.obs  geom.error  total.error order.change
+   4096   0.1598521   9.9570358  -2.76e-05   -3.93e-02   3.43e-11
+  32768   0.1598762   9.9913863  -3.44e-06   -4.94e-03   2.89e-10
+ 262144   0.1598793   9.9957057  -4.31e-07   -6.18e-04   2.31e-09
+b=+0.00 Q=0.2621069003 geometry=0.1348155063 angular=3.7035259798 mismatch=0.0227400550
+  m      geom.obs   total.obs  geom.error  total.error order.change
+   4096   0.1347935   3.8546194  -2.20e-05   -6.46e-03   4.25e-11
+  32768   0.1348128   3.8602722  -2.75e-06   -8.09e-04   3.37e-10
+ 262144   0.1348152   3.8609804  -3.43e-07   -1.01e-04   2.69e-09
+b=+0.50 Q=0.2070902173 geometry=0.1012135069 angular=1.5130099218 mismatch=0.0138136663
+  m      geom.obs   total.obs  geom.error  total.error order.change
+   4096   0.1011988   1.6259035  -1.47e-05   -2.13e-03   4.81e-11
+  32768   0.1012117   1.6277702  -1.83e-06   -2.67e-04   3.93e-10
+ 262144   0.1012133   1.6280037  -2.29e-07   -3.34e-05   3.09e-09
+9 fixed-k checks passed. Both omissions rejected at all endpoints.

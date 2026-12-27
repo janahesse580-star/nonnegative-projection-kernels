@@ -1,0 +1,19 @@
+mass_sections.txt LF SHA256 80caa3d3cb1dbcda4db8113c414d501af858d7b0360b91d11ac884e31b9ccf7c
+mass_sections.blas1.txt LF SHA256 a9afd3377da253986bebe1e61c6aa3f41f81bb200c1221b6420bfdbff4c1a1c0
+row 6 key bulk 131072 1.00 -1.25 column 9 4.953e-10 4.952e-10 abs 1E-13
+row 10 key bulk 131072 1.00 1.25 column 9 5.181e-10 5.180e-10 abs 1E-13
+row 15 key bulk 131072 4.00 1.25 column 9 6.632e-10 6.631e-10 abs 1E-13
+row 17 key bulk 16777216 0.25 -0.50 column 9 7.479e-09 7.478e-09 abs 1E-12
+row 18 key bulk 16777216 0.25 0.00 column 7 3.4357873e-05 3.4357874e-05 abs 1E-12
+row 18 key bulk 16777216 0.25 0.00 column 9 7.590e-09 7.589e-09 abs 1E-12
+row 20 key bulk 16777216 0.25 1.25 column 9 7.667e-09 7.666e-09 abs 1E-12
+row 23 key bulk 16777216 1.00 0.00 column 7 5.0319133e-05 5.0319134e-05 abs 1E-12
+row 24 key bulk 16777216 1.00 0.50 column 9 1.272e-08 1.271e-08 abs 1E-11
+row 28 key bulk 16777216 4.00 0.00 column 7 5.7616441e-05 5.7616442e-05 abs 1E-12
+row 30 key bulk 16777216 4.00 1.25 column 9 1.614e-08 1.613e-08 abs 1E-11
+rows 60 changed rows 10 changed cells 11 out of 540
+changed by column 0 0 0 0 0 0 3 0 8
+largest absolute printed difference by column 0 0 0 0 0 0 1E-12 0 1E-11
+max grid 0.000001938 max large-n profile error 0.0059927
+max grid 0.000001938 max large-n profile error 0.0059927
+PASS archived decimal comparison, no change of a stored reference

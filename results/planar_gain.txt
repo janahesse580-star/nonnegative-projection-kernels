@@ -1,0 +1,6 @@
+tail bound < 10^-7, x <= 13/100
+x in [0,14/125] at t=0, min coefficient 0.011969640
+x in [14/125,31/250] at t=3/25, min coefficient 0.015883760
+x in [31/250,16/125] at t=63/500, min coefficient 0.006004707
+x in [16/125,13/100] at t=13/100, min coefficient 0.001711290
+Gaussian k=2: strict second variation for every s >= 27/4

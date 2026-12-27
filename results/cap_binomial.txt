@@ -1,0 +1,5 @@
+Odd-dimensional beta cap, log absolute disagreement below 1e-60
+b=10^6, errors in log limits at m=65,257,1025,4097 0.345732 0.0800327 0.0196489 0.00489084
+b=10^120, errors in log limits at m=65,257,1025,4097 0.345731 0.0800318 0.019648 0.00489008
+b=10^1200, errors in log limits at m=65,257,1025,4097 0.345731 0.0800318 0.019648 0.00489008
+48 independent cap comparisons passed.

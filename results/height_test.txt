@@ -1,0 +1,3 @@
+k=256 u=.026: j = 0.9999986796883648554876 b = 0.9999986899233321701764
+110 checks, max quadrature error 2.438e-14 largest sampled symbol -0.68523024
+All entries finite. The analytic bounds are independent of this sample.

@@ -1,0 +1,6 @@
+J_0(200) near -0.01543743993057, bracket width < 10^-75
+J_1(200) near -0.05430453818238, bracket width < 10^-75
+coefficient of z^2 exceeds 227/336 for k=1 and 69973/400000 for k=2
+uniform lower bound for I(10^-6)-1: 22999997/161999982000000000000 > 10^-13
+smooth gain exceeds 10^-13/3 for s >= 2*10^15
+wrong boundary derivative rejected; all rational checks passed

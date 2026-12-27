@@ -1,0 +1,7 @@
+height scale 1
+25 ordered pairs, frequency = physical = 1072418073429713/8062156800000000000
+upper bound after dropping difference kernel = 134052730688069/1007769600000000000
+height scale 1/8
+25 ordered pairs, frequency = physical = 17165062803874159/8255648563200000000000
+upper bound after dropping difference kernel = 34330140700440097/16511297126400000000000
+50 rational shell checks passed. Wrong factor and missing kernel rejected.

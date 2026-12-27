@@ -1,0 +1,5 @@
+interval 0 199/100 test -1 leaves 157 depth 14
+interval 199/100 2 test 0 leaves 1 depth 0
+interval 2 3 test 1 leaves 241 depth 12
+tilt and value bracketed by integers at 26 decimal places
+PASS rational enclosure and full interval cover

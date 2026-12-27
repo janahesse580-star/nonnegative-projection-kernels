@@ -1,0 +1,4 @@
+D0, D2, residue, weighted square: -1/8 1/384 -1/16 1/32
+L3/kappa, L4, log coefficient at H^2: 1/2 0 -1/6
+j mass, diffusion, absolute cubic moment times pi, defect times pi: 1 1/20 512/3465 512/2079
+PASS exact coefficient arithmetic; analytic inputs in Part III

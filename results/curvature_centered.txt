@@ -1,0 +1,4 @@
+0 199/100 P<0 57 10
+199/100 2 P'>0 8 3
+2 3 P>0 69 8
+PASS 26-place enclosures, both adjacent false brackets rejected

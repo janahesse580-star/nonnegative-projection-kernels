@@ -1,0 +1,7 @@
+0 127/64 F < 0 leaves 169 max_depth 13
+127/64 2 F' > 0 leaves 2 max_depth 1
+2 3 F > 0 leaves 293 max_depth 12
+z in [1.9934959975717692565759678745 +/- 1.01e-29]
+tilt [0.010630996186316294872169631641 +/- 4.92e-31]
+maximum [0.53956232851052091025213391474 +/- 6.48e-30]
+PASS continuous interval certificate and wrong cap rejected

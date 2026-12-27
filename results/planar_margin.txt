@@ -1,0 +1,4 @@
+192 bits, 36 terms, absolute series tail < 1e-16
+Full planar margin (1-E)^2 V > 1/1000 on (0,13/100].
+Accepted boxes: 35 maximum dyadic depth: 11
+Hard-radius J0 and J1 inclusions at 200 verified.
