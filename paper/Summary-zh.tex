@@ -1,0 +1,530 @@
+% Compile with Tectonic or XeLaTeX. Uses Fandol fonts provided by TeX Live.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,fancyhdr,xeCJK}
+\usepackage[unicode]{hyperref}
+\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolSong-Regular.otf}
+\setCJKmonofont{FandolSong-Regular.otf}
+\definecolor{ink}{HTML}{152F44}
+\definecolor{teal}{HTML}{00695D}
+\definecolor{line}{HTML}{C6DAD7}
+\hypersetup{pdftitle={非负投影核的最优尾项代价与尖锐渐近式 · v1.0.0},pdfauthor={janahesse580},colorlinks=true,urlcolor=teal,linkcolor=teal}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}几何分析\quad 非负投影核的最优尾项代价}
+\fancyhead[R]{\small\color{teal}janahesse580\quad v1.0.0}
+\fancyfoot[L]{\footnotesize\color{ink}2026 年 12 月 27 日\quad 预印本研究总结}
+\fancyfoot[R]{\small\color{ink}\thepage\quad /\quad 10}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\raggedbottom
+\newcommand{\lead}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{5pt}}
+\newcommand{\subt}[1]{\par\vspace{5pt}{\large\bfseries\color{teal}#1\par}\nopagebreak}
+\newcommand{\num}[1]{{\small\bfseries\color{teal}#1\par}\vspace{4pt}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\UU}{\mathcal U}
+
+\newcommand{\PG}[3]{\pdfbookmark[1]{#3}{pg#1}\num{#1\quad #2}\lead{#3}}
+\newcommand{\where}[1]{\vfill{\small\color{teal}#1\par}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathfrak C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\NN}{\mathsf N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PV}{\operatorname{Pr}}
+\renewcommand{\arraystretch}{1.29}
+\begin{document}
+\pdfbookmark[0]{非负投影核的最优尾项代价与尖锐渐近式}{main}
+\PG{01}{研究起点与结论}{非负投影核的最优尾项代价与尖锐渐近式}
+
+在允许舍弃远距离配对时，控制核的对角积分还需要付出多少代价？进一步的问题是保留多少水平维数会改变答案。最明显的差异出现在参数趋于 $2$ 时。此时最优系数趋于一，直接比较系数会掩盖超额部分的巨大差别。
+
+\subt{指定模型}
+令 $N=n+k$，$n\ge1$ 为法向维数，$k\ge0$ 为水平维数。英文第 VI--IX 部也写 $m=n$。有界可测窗上的核满足
+\[
+ \mathcal K(z,z')=\int F_\omega(z)F_\omega(z')
+       A_\omega(P_\omega z,P_\omega z')\,d\pi(\omega).
+\]
+$P_\omega$ 是秩 $k$ 的正交坐标投影，坐标架可测。$F_\omega\ge0$，$0\le A_\omega\le C<\infty$，$A_\omega(x,x)=1$。使用 $\sigma$ 有限混合测度和联合可测数据。对角也按此式定义。记 $D$ 为对角积分，$M$ 为双点总积分，二者正且有限。$T_R$ 为距离严格大于 $R$ 的配对积分，$V_j$ 为 $j$ 维单位球体积。
+
+对 $\lambda>0$，要求下式对所有允许的数据和所有 $R>0$ 同时成立。取最小非负尾项系数，允许取无穷。
+\[
+ \boxed{\quad M\le C(\lambda/2)^n V_N R^N D+K_{n,k}(\lambda)\,T_R\quad}
+ \qquad K_n=\sup_{k\ge0}K_{n,k}.
+\]
+
+\subt{三个主要结论}
+\begin{tabularx}{\linewidth}{@{}p{24mm}Xr@{}}
+\toprule
+问题 & 结论 & 本文页码\\
+\midrule
+统一常数 & 充分高法向维时，单输入、独立双输入、所有秩的统一系数在整个开区间相等。 & 2–3\\
+指定正秩 & 任意 $k\ge1$ 和任意 $\lambda\to2^-$ 共享一个相对等价式。除一元最大值外，还需一个截断高斯矩。 & 4–5\\
+适用边界 & Nash 首项有精确的充要条件。近极值约束平移能量和质量，固定质量代价可出现单侧截断。 & 6–8\\
+\bottomrule
+\end{tabularx}
+
+\subt{与统一常数的关系}
+以统一常数为基准，可将规定正秩时的超额分成标量损失和曲率修正两项。本文还证明了曲率修正的唯一全局峰值。第 6 页给出的反例说明，即使两种情形都逼近同一个右端点，Nash 首项的适用范围也可能完全不同。
+
+\subt{范围与阅读方式}
+基本模型不要求水平因子半正定。另加半正定性后，有限性边界改变。一般离散堆积没有自动满足此分解的理由。本研究没有证明欧氏等球堆积指数极限存在或不存在。
+
+\where{\href{https://github.com/janahesse580-star/nonnegative-projection-kernels}{英文全文及复算材料}\quad
+janahesse580 发起，OpenAI Codex 研究与撰写。预印本，未经同行评审。}
+
+\newpage
+\PG{02}{内区与临界过渡}{指数相同，最优代价仍可相差一个幂次}
+
+令 $F_n$ 是两条独立均匀单位方向内积的严格分布函数，$Q_n(a)=F_n(-a)$。在本页 $n\to\infty$，$k$ 可随 $n$ 任意变化。记 $\nu=nk/(n+k)$。
+
+\subt{先区分水平常数}
+以 $w$ 表示 $N$ 维单位球均匀点的前 $k$ 个坐标，记 $d(w)=-(n/2)\log(1-|w|^2)$。对 $s>-1$ 置
+\[
+ \Psi_s(v)=e^v(1-e^{sv})\mathbf 1_{\{v<0\}}/s,\qquad c_s=(1+s)^{-1-1/s}.
+\]
+在零点用 $\Psi_0(v)=e^v(-v)_+$ 和 $c_0=e^{-1}$。正秩的水平常数为
+\[
+ d_s=\sup_{H,a}\EE\int_{\RR^k}H(z)H(z+w)
+             \Psi_s(d(w)+a(z)+a(z+w))\,dz .
+\]
+$H\ge0,\ \|H\|_2=1$，$a$ 是任意可测实函数。对统一系数或秩零置 $d_s=c_s$。本页设 $K=K_{n,k}$ 或 $K_n$ 并取相应约定。
+
+\subt{亚临界、临界和超临界}
+固定 $1<\lambda<\sqrt2$，设 $a=2/\lambda^2-1,\ \beta=a/(1-a)$。有
+\[
+ Q_n(a)K\sim(1+2\beta)
+    \left(\frac{\beta}{1+\beta}\right)^{2\beta}
+    \left(\frac{d_{2\beta}}{c_{2\beta}}\right)^{2\beta},
+ \qquad \frac{\log K}{n}\longrightarrow-\tfrac12\log(1-a^2).
+\]
+若两个维数都发散，$K_{n,k}/K_n\sim(1+2\beta)(\pi\nu)^{-\beta}$。例如 $\lambda^2=3/2$、$k=n$ 时，统一的 $Q_n(1/3)K_n$ 趋于 $2/3$，指定秩的比值却约为 $2\sqrt{2/(\pi n)}$。
+
+令 $\lambda=\sqrt2\exp(t/\sqrt n)$，$\theta=1-e^{-2t/\sqrt n}$，$F=F_n(\theta)$，$\delta=(1-\theta)F_n'(\theta)/n$。对有界 $t$ 一致有
+\[
+ K^{-1}=F+2\delta\left(\log2-2+\log\frac{F}{2\delta d_0}\right)+o(\delta).
+\]
+固定 $t$ 时 $K\to 1/\Phi(2t)$，$\Phi$ 为标准正态分布函数。特别地，$\lambda=\sqrt2$ 时极限为 $2$。
+
+固定 $\sqrt2<\lambda<2$ 时，设 $a=\lambda^2/2-1$，$p=2a/(1+a)$，$G=\sqrt{1-a^2}$，
+\[
+ \mu_b=\frac{[2(1+b)/(1+2b)]^b}{1+2b},\qquad
+ A_*=\frac{\mu_{-p/2}^2}{a\sqrt{2\pi(1-a^2)}}.
+\]
+则超额的指数为 $\log G$，带前因子的首项为
+\[
+ K-1\sim G^n\left(\frac{A_*}{\sqrt n}\right)^{1/(1-p)}
+                  (p d_{-p})^{p/(1-p)} .
+\]
+参数可以在 $(1,2)$ 的任意紧子集移动，此时用同部定理 5.1 的平衡方程，不能无条件把固定参数公式一直用到端点。
+
+\where{英文第 VII 部定理 1.1、5.1，§6.2。第 VIII 部给出亚临界的另一条直接证明。}
+
+\newpage
+\PG{03}{统一常数与谱表示}{为什么单个法向密度能够决定统一常数}
+
+取 $R=2$。把两点都来自同一个法向密度的代价记为 $K_{n,0}$，将两个输入放宽为任意两个密度并把对角项改用两个 $L^2$ 范数之积，得到 $K_n^{\rm pair}$。对 $1<\lambda<2$，逐对积分给出
+\[
+ K_{n,0}\le K_n\le K_n^{\rm pair}.
+\]
+第 IV 部证明存在绝对 $n_0$，使上面三个数对每个 $n\ge n_0$ 和全部 $1<\lambda<2$ 精确相等。证明没有给出最小 $n_0$。等式也没有说每个正秩都能达到统一值。
+
+\subt{法向优化子与半轴谱}
+单输入有限维问题可用球支撑半径和第一角向模式的首特征值参数化。两个输入的支撑半径可能不同，必须排除异半径极值。远离右端时使用有限区间比较。靠近右端时半径无界，需要半轴极限、边界值严格比较和两个支撑接近时的一阶变化。
+
+记 $\phi_1$ 为标准正态密度。对 $a,H>0$，定义
+\[
+ M_0(a)=\exp\!\left(\sum_{j\ge1}\frac1j\int_0^\infty
+        e^{-ay}\frac{\phi_1(y/\sqrt j)}{\sqrt j}\,dy\right),\qquad
+ t_0(H)=\left\|e^{-H(x+y)}\phi_1(x-y)\right\|_{\rm op}.
+\]
+后者是 $L^2(0,\infty)$ 上所示积分核的算子范数。前者来自球边界内外加权积分的比值，后者控制特征值的反演。两个量都与水平秩无关。
+
+\subt{任意右端速度的基准值}
+以下各页设 $n\to\infty,\ \lambda\to2^-$，记
+\[
+ B=1-\lambda^2/4,\quad G=2\sqrt{B(1-B)},\quad
+ H_n=\sqrt n\left(\frac B{1-B}\right)^{3/2}.
+\]
+则
+\[
+ \boxed{\displaystyle
+ K_n-1\sim G^n
+   \left(\frac{t_0(H_n)}{1-B}\right)^{(1-B)/B}
+   M_0(\sqrt{nB})^{-2}.}
+\]
+当 $B$ 很小时，对数主谱的误差要做到 $o(B)$。普通的相对谱收敛可能在取 $(1-B)/B$ 次幂后丢掉常数。对整个 $1<\lambda<2$，第 II 部还给出跨过临界点的统一超额公式。
+
+\subt{更细的谱校验}
+半轴算子的弱倾斜展开中，$H^{4/3}$ 项消失，$H^{5/3}$ 项含 $\zeta(-1/2)$，$H^2$ 项为 $-H^2/6$。两条居中更新积分恒等式解释这些系数。第 II 部再将谱展开带回球问题，区分固定参数代入、Airy 近似与 Nash 近似的适用尺度。
+
+\where{第 II 部定理 1.1、5.1，第 III 部定理 1.1–1.2，第 IV、V 部定理 1.1。}
+
+\newpage
+\PG{04}{正秩统一相对渐近式}{任意正水平维数与任意右端速度}
+
+允许 $k=k_n\ge1$ 固定、增长、振荡或远大于 $n$。无需 $k/n$ 存在极限，也没有 $\lambda$ 逼近 $2$ 的速度限制。沿用第 2 页的 $w,d$ 和第 3 页的 $B$。令
+\[
+ \nu=\frac{nk}{n+k},\quad \sigma=\sqrt\nu,\quad
+ \alpha=\frac{B}{1-B},\quad p=1-\alpha,\quad
+ X=d(w)-\frac n2\log(1+k/n).
+\]
+充分大时 $0<\alpha<1$。定义一元函数、其唯一最大点和最大值
+\[
+ D(b)=\EE\frac{[e^{\alpha(X-b)}-e^{X-b}]_+}{p},\qquad
+ b_*=\arg\max_b D(b),\qquad d_*=D(b_*).
+\]
+本页 $D(b)$ 与对角积分 $D$ 无关。$c_{-p}=\alpha^{\alpha/p}$。指定正秩的统一结论为
+\[
+ \boxed{\displaystyle
+ \frac{K_{n,k}-1}{K_n-1}\sim
+ \left(\frac{d_*}{c_{-p}}\right)^{p/\alpha}
+ \exp\!\left[-\frac{\nu}{n}\CC(B\sqrt\nu)\right].}
+\]
+将第 3 页的基准值代入，右端只需一维积分、最大化以及一个与维数无关的半轴算子。这里 $\sim$ 表示左右之比趋于一，即使被比较的超额都小于通常的指数尺度也成立。
+
+\subt{两项从何而来}
+记 $y_0=(n/2)\log(1+k/n)$，$A=V_N/(V_nV_k)$。在 $x>-y_0$ 定义
+\[
+ \HH(x)=A^{-1}e^{-x-y_0}(1-e^{-2(x+y_0)/n})^{k/2},
+\]
+其余处取零。它是 $X$ 与独立单位指数变量之和的密度。分部积分得到
+\[
+ D(b)=\int_0^\infty e^{-\alpha v}\HH(b-v)\,dv,\qquad
+ D'(b)=\HH(b)-\alpha D(b).
+\]
+第一个因子反映水平筛选的最优位置。它用到了精确位移律。第二个因子来自法向球平均对尺度变化的二阶响应。每个水平点的同一个截面需同时面对多种距离。必须证明同一膨胀能恢复逐对上界的二阶精度。
+
+\subt{一个可检验的差别}
+$k=n$ 且 $B\sqrt n\to0$ 时，只保留标量因子会漏掉 $e^{-1/4}\simeq0.778801$。若 $k=o(n)$，或 $B\sqrt\nu\to\infty$，第二因子趋于一。即使如此，第一因子也仍可能趋于零。
+
+固定正秩时有更简单的等价式
+\[
+ \frac{K_{n,k}-1}{K_n-1}\sim
+        e^{k/2} A(1-B^{2/n})^{-k/2}.
+\]
+此简式要求 $k$ 固定。任意增长或振荡的秩直接使用页上方的统一式。
+
+\where{第 I 部定理 1.1。共同恢复见第 3 节，任意可测场上界见第 5–9 节。}
+
+\newpage
+\PG{05}{截断高斯矩与数值证书}{最大的曲率损失出现在过渡区内部}
+
+这里 $\phi(z)=e^{-z^2}/\sqrt\pi$ 的方差为 $1/2$，与第 3 页的标准正态不同。对 $l>0$，令
+\[
+ d_l=\max_b\int_{-\infty}^b e^{l(z-b)}\phi(z)\,dz,\qquad
+ b_l=\text{唯一最大点},\qquad g_l=-l^{-1}\log d_l .
+\]
+定义连续修正函数
+\[
+ \CC(l)=(g_l-b_l)^2+\tfrac12(1-lb_l),\qquad
+ \CC(0)=\tfrac12,\qquad \CC(\infty)=0.
+\]
+这是截断倾斜分布下 $z+g_l-b_l$ 的二阶矩。求导给 $\phi(b_l)=ld_l$。用 $\phi'=-2z\phi$ 做两次分部积分，可以分别得到中心项与方差项。
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(414,170)
+\small\color{ink}
+\put(36,18){\line(1,0){352}}
+\put(36,18){\line(0,1){130}}
+\multiput(36,18)(44,0){9}{\line(0,-1){3}}
+\put(31,18){\makebox(0,0)[r]{$0$}}
+\put(31,62.8){\makebox(0,0)[r]{$0.2$}}
+\put(31,107.6){\makebox(0,0)[r]{$0.4$}}
+\put(31,130){\makebox(0,0)[r]{$0.5$}}
+\put(36,159){\makebox(0,0)[l]{$\CC(l)$}}
+\put(36,5){\makebox(0,0){$10^{-6}$}}
+\put(124,5){\makebox(0,0){$10^{-4}$}}
+\put(212,5){\makebox(0,0){$10^{-2}$}}
+\put(300,5){\makebox(0,0){$1$}}
+\put(388,5){\makebox(0,0){$10^2$}}
+\put(403,18){\makebox(0,0){$l$}}
+{\color{ink!18}\linethickness{.3pt}
+\put(36,62.8){\line(1,0){352}}
+\put(36,107.6){\line(1,0){352}}}
+{\color{ink!60}\linethickness{.4pt}
+\multiput(36,130)(6,0){59}{\line(1,0){3}}}
+{\color{teal}\linethickness{1.2pt}
+\qbezier(36.000,133.945)(38.750,133.985)(41.500,134.026)
+\qbezier(41.500,134.026)(44.250,134.068)(47.000,134.111)
+\qbezier(47.000,134.111)(49.750,134.155)(52.500,134.200)
+\qbezier(52.500,134.200)(55.250,134.246)(58.000,134.293)
+\qbezier(58.000,134.293)(60.750,134.340)(63.500,134.390)
+\qbezier(63.500,134.390)(66.250,134.439)(69.000,134.491)
+\qbezier(69.000,134.491)(71.750,134.543)(74.500,134.597)
+\qbezier(74.500,134.597)(77.250,134.651)(80.000,134.708)
+\qbezier(80.000,134.708)(82.750,134.765)(85.500,134.824)
+\qbezier(85.500,134.824)(88.250,134.884)(91.000,134.946)
+\qbezier(91.000,134.946)(93.750,135.009)(96.500,135.074)
+\qbezier(96.500,135.074)(99.250,135.140)(102.000,135.208)
+\qbezier(102.000,135.208)(104.750,135.277)(107.500,135.349)
+\qbezier(107.500,135.349)(110.250,135.422)(113.000,135.498)
+\qbezier(113.000,135.498)(115.750,135.573)(118.500,135.653)
+\qbezier(118.500,135.653)(121.250,135.733)(124.000,135.817)
+\qbezier(124.000,135.817)(126.750,135.900)(129.500,135.988)
+\qbezier(129.500,135.988)(132.250,136.076)(135.000,136.169)
+\qbezier(135.000,136.169)(137.750,136.261)(140.500,136.357)
+\qbezier(140.500,136.357)(143.250,136.454)(146.000,136.555)
+\qbezier(146.000,136.555)(148.750,136.656)(151.500,136.760)
+\qbezier(151.500,136.760)(154.250,136.865)(157.000,136.974)
+\qbezier(157.000,136.974)(159.750,137.083)(162.500,137.195)
+\qbezier(162.500,137.195)(165.250,137.307)(168.000,137.421)
+\qbezier(168.000,137.421)(170.750,137.535)(173.500,137.650)
+\qbezier(173.500,137.650)(176.250,137.765)(179.000,137.879)
+\qbezier(179.000,137.879)(181.750,137.994)(184.500,138.104)
+\qbezier(184.500,138.104)(187.250,138.215)(190.000,138.319)
+\qbezier(190.000,138.319)(192.750,138.423)(195.500,138.515)
+\qbezier(195.500,138.515)(198.250,138.606)(201.000,138.680)
+\qbezier(201.000,138.680)(203.750,138.754)(206.500,138.802)
+\qbezier(206.500,138.802)(209.250,138.849)(212.000,138.860)
+\qbezier(212.000,138.860)(214.750,138.871)(217.500,138.831)
+\qbezier(217.500,138.831)(220.250,138.791)(223.000,138.684)
+\qbezier(223.000,138.684)(225.750,138.576)(228.500,138.380)
+\qbezier(228.500,138.380)(231.250,138.183)(234.000,137.871)
+\qbezier(234.000,137.871)(236.750,137.560)(239.500,137.100)
+\qbezier(239.500,137.100)(242.250,136.642)(245.000,135.997)
+\qbezier(245.000,135.997)(247.750,135.353)(250.500,134.479)
+\qbezier(250.500,134.479)(253.250,133.605)(256.000,132.452)
+\qbezier(256.000,132.452)(258.750,131.300)(261.500,129.814)
+\qbezier(261.500,129.814)(264.250,128.329)(267.000,126.456)
+\qbezier(267.000,126.456)(269.750,124.582)(272.500,122.271)
+\qbezier(272.500,122.271)(275.250,119.958)(278.000,117.167)
+\qbezier(278.000,117.167)(280.750,114.375)(283.500,111.084)
+\qbezier(283.500,111.084)(286.250,107.792)(289.000,104.013)
+\qbezier(289.000,104.013)(291.750,100.231)(294.500,96.018)
+\qbezier(294.500,96.018)(297.250,91.801)(300.000,87.260)
+\qbezier(300.000,87.260)(302.750,82.715)(305.500,78.003)
+\qbezier(305.500,78.003)(308.250,73.290)(311.000,68.607)
+\qbezier(311.000,68.607)(313.750,63.925)(316.500,59.483)
+\qbezier(316.500,59.483)(319.250,55.044)(322.000,51.031)
+\qbezier(322.000,51.031)(324.750,47.023)(327.500,43.567)
+\qbezier(327.500,43.567)(330.250,40.116)(333.000,37.269)
+\qbezier(333.000,37.269)(335.750,34.426)(338.500,32.172)
+\qbezier(338.500,32.172)(341.250,29.920)(344.000,28.195)
+\qbezier(344.000,28.195)(346.750,26.470)(349.500,25.188)
+\qbezier(349.500,25.188)(352.250,23.906)(355.000,22.977)
+\qbezier(355.000,22.977)(357.750,22.048)(360.500,21.391)
+\qbezier(360.500,21.391)(363.250,20.734)(366.000,20.278)
+\qbezier(366.000,20.278)(368.750,19.821)(371.500,19.510)
+\qbezier(371.500,19.510)(374.250,19.199)(377.000,18.990)
+\qbezier(377.000,18.990)(379.750,18.781)(382.500,18.643)
+\qbezier(382.500,18.643)(385.250,18.504)(388.000,18.413)}
+\put(213.17,138.86){\makebox(0,0){$\bullet$}}
+\put(213.17,150){\makebox(0,0){\footnotesize $l_m\simeq0.01063$}}
+\end{picture}
+\end{center}
+{\small\color{teal}横轴为 $l=B\sqrt\nu$ 的对数刻度。虚线为零端点值。曲线从上方缓慢逼近该值。}
+
+\subt{唯一峰值的严格界}
+存在唯一的 $l_m$，函数在其左侧严格递增，在其右侧严格递减。两个严格区间为
+\begin{align*}
+ 0.01063099618631629487216963
+    &<l_m<0.01063099618631629487216964,\\
+ 0.53956232851052091025213391
+    &<\CC(l_m)<0.53956232851052091025213392 .
+\end{align*}
+改用 $z=b_l-l/2$ 后，$l$ 随 $z$ 严格递减。$z\le0$ 和 $z\ge3$ 用解析不等式。中段有三次完整覆盖。纯整数定点法使用 399 个子区间，192 位 Arb 使用 464 个，另以 256 位 Arb 在 134 个区间作中点和导数包围。区间验证给出严格符号，图形只帮助阅读。
+
+若 $k/n\to r\in(0,\infty)$，去掉一元因子后最小的可能极限为 $\exp[-r\CC(l_m)/(1+r)]$。取 $B=l_m/\sqrt\nu$ 可达到。
+
+\where{第 I 部定理 1.2 和附录 A。定理 1.1 本身无需唯一性及峰值数值。}
+
+\newpage
+\PG{06}{判别与对数过渡区域}{固定维的 Nash 前因子何时仍然精确}
+
+令 $j_{n/2,1}$ 为贝塞尔函数 $J_{n/2}$ 的第一个正零点，$\varepsilon=1-(\lambda/2)^n$。固定法向维数时，$\lambda\to2^-$ 的首项对全部水平维数一致，记为
+\[
+ \NN_{n,k}=\frac{V_{n+k}}{V_n V_k}\,\varepsilon
+       \left(\frac{\sqrt{2(n+k+2)\varepsilon}}{j_{n/2,1}}\right)^n.
+\]
+其中球平均的二阶矩取自总维数，贝塞尔零点取自法向维数。高维时不能只由固定维结论推断能否继续使用这一首项。
+
+\subt{正秩的必要充分条件}
+回到 $n\to\infty,\ \lambda\to2^-$。对任意 $k\ge1$，令 $A=V_{n+k}/(V_nV_k)$。有
+\[
+ \frac{\NN_{n,k}}{K_{n,k}-1}=
+       [1-(AB)^{2/n}]^{k/2}+o(1),\qquad
+ \boxed{\ K_{n,k}-1\sim\NN_{n,k}\iff\nu B^{2/n}\to0.\ }
+\]
+第一式是绝对误差。若其右侧主项趋零，只说明实际超额相对 Nash 首项发散。此时不能对近似式取倒数来求发散速度。求相对精度应回到第 4 页。
+
+\subt{过渡窗口的形状}
+若 $k\to\infty$，$k/n\to r\in[0,\infty]$，$\nu B^{2/n}\to s\in[0,\infty]$，则
+\[
+ \frac{K_{n,k}-1}{\NN_{n,k}}\longrightarrow
+  \exp\!\left[\frac s2\left(\frac r{1+r}\right)^r\right].
+\]
+括号内的次幂在 $r=0,\infty$ 处分别取 $1,e^{-1}$。$k=n$ 时若
+$-\log B=\tfrac n2(\log(n/2)+t)$，上式成为 $\exp(e^{-t}/4)$。这说明自然的过渡宽度在 $-\log B$ 上为 $n$ 阶。
+
+\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}
+\toprule
+维数情形 & 结论与边界\\
+\midrule
+$k=0$ & 判别改为 $n^2B\to0$。当 $n^2B\to c<\infty$ 时，超额除以 Nash 首项趋于 $e^{c/8}$。\\
+固定 $k\ge1$ & 若 $(-\log B)/n\to a$，比值趋于 $(1-e^{-2a})^{-k/2}$，包含 $a=0,\infty$ 时的无穷和一。\\
+$k=n$ & 若 $B=n^{-3}$，秩零时 Nash 首项准确，正秩比值则发散。此例排除了将两个判别混用。\\
+$k/n$ 无极限 & 直接用页上方统一式。若 $k=0$ 与正秩交替出现，分别对相应子列判定。\\
+\bottomrule
+\end{tabularx}
+
+\where{第 I 部定理 1.3、§10，第 II 部推论 7.3，第 VI 部定理 1.2。}
+
+\newpage
+\PG{07}{近等情形与指定质量}{混合核的稳定性和非对称质量曲线}
+
+令 $R=2$，沿用第 4 页的符号，并记
+\[
+ \ell_*=\frac p\alpha\log\frac{c_{-p}}{d_*},\quad
+ \ell^\dagger=\ell_*+\frac\nu n\CC(B\sqrt\nu),\quad
+ a^\dagger=\frac{B+\log(1/B)+\ell^\dagger}{p}-b_*.
+\]
+第 4 页的超额比即渐近于 $e^{-\ell^\dagger}$。定义宽度
+\[
+ W_*=1+\frac{\nu/n}{e^{2b_*/n}-1},\qquad
+ -D''(b_*)/D(b_*)=\alpha/W_*.
+\]
+\subt{逼近最优系数会迫使什么量趋于零}
+在每个非零分量的自身坐标中写 $F_\omega(2z,y)=c_\omega H_zf_z(y)$，取 $\|H\|_2=\|f_z\|_2=1$。令 $c=1-1/K_n,\ T=(1-B)^{n/2}(1-c)$，并置
+\[
+ L_f=\frac{\int f}{\sqrt{2^nV_n}},\qquad L_*^2=BT/c,\qquad
+ u_z=\log(L_{f_z}/L_*)+(y_0-a^\dagger)/2 .
+\]
+对每个分量令 $E_\omega=\tfrac12\EE_w\|H-H(\cdot+w)\|_2^2$，对分量按概率测度 $d\beta=(\int F_\omega^2)d\pi/D$ 平均。若 $T_2>0$，且用实际核计算的系数
+$(M-C\lambda^n 2^k V_N D)/T_2$ 减一后，与最优超额的比趋于一，则
+\[
+ \int\left[E_\omega+B\int H_z^2
+       \min\{u_z^2/W_*,|u_z|,1/B\}\,dz\right]d\beta=o(B).
+\]
+所以 $u_z/\sqrt{W_*}$ 依概率趋于零。结论允许个别稀有异常分量。把截断任意放大可能失效，且这里没有证明重排前截面形状的定量刚性。
+
+\subt{把每个非零截面限制在同一质量}
+若逐截面要求 $2u_z=x\sqrt{W_*}$，记新系数为 $K_{n,k}^{[x]}$。全实轴上一致有
+\[
+ \sup_x\left|\frac{(K_{n,k}^{[x]}-1)_+}{K_{n,k}-1}
+       -(1+x/\sqrt{W_*})_+^{W_*} e^{-x\sqrt{W_*}}\right|\longrightarrow0 .
+\]
+当 $W_*\to\infty$，极限是 $e^{-x^2/2}$。固定正秩时 $W_*\to1$，极限是 $(1+x)_+e^{-x}$，在 $x=-1$ 出现截断。正部保留了系数可能低于一的情形。此处的误差是绝对误差。
+
+为核验这条曲线，程序从有限球谱优化子出发，按指定质量膨胀截面，再独立积分。$n=2^{24}$ 时共做 30 组试验，最大对数偏差约 $0.00599$，两套网格之间的最大变化小于 $2\times10^{-6}$。这些数值只检验共同输入的实现。
+
+\where{第 I 部定理 11.1、12.1。第 11 节还给出稀疏异常分量的构造。}
+
+\newpage
+\PG{08}{检验、纠错与适用精度}{两个简化公式为什么会同时失准}
+
+沿用第 3–4 页符号。令
+\[
+ \BB=\frac{V_N}{V_nV_k(k/N)^{k/2}(n/N)^{n/2}},\qquad
+ R_{\rm sc}=(\alpha\BB c_{-p})^{-p/\alpha}.
+\]
+固定超临界的秩零公式直接代入移动参数得到 $S_n$，把水平密度只用峰高代替得到 $R_{\rm sc}$。其中
+\[
+ S_n=\frac{G^n}{1-2B}
+     \left(\frac{\sqrt{1-B}}{2\sqrt{2\pi n}\,B^{3/2}}\right)^{1/\alpha}.
+\]
+若 $B\sqrt\nu\to\infty$，$\nu B^3\to t$，$nB^4\to s$，则
+\[
+ \frac{K_{n,k}-1}{(K_n-1)R_{\rm sc}}\to e^{-1/t},\qquad
+ \frac{K_{n,k}-1}{S_n R_{\rm sc}}\to e^{-1/(4s)-1/t}.
+\]
+允许 $s,t$ 为零或无穷。首式不需要 $nB^4$ 收敛。取 $n=j^4,k=j^3,B=1/j$，两个因子同时留下，联合极限为 $e^{-5/4}$。
+
+\subt{对次项保持精度边界}
+在上述大倾斜区，记 $\epsilon_0=1/(\nu\alpha^2)$，标量极值有
+\[
+ \alpha b_*=1-2\epsilon_0+o(\epsilon_0),\qquad
+ \log(\alpha\BB d_*)=-\epsilon_0+4\epsilon_0^2+o(\epsilon_0^2).
+\]
+若 $nB^4$ 在正的有界闭区间内，法向项另有
+\[
+ \log\frac{K_n-1}{S_n}
+ =-\frac{(1-B)^4}{4nB^4}+\frac{9(1-B)^7}{32n^2B^7}+o(B).
+\]
+直接把这两处的次项相加需要任意场比较也有同等精度。第 4 页只给相对 $o(1)$，因而不作这一推断。
+
+\subt{常量误差与驻点系数}
+当 $B\nu\to a\in(0,\infty)$，记 $t_0$ 为 $\HH(t_0)=B$ 的正根，则 $b_*-t_0\to a/2$。只在 $\PV(X>b_*)/B$ 中换成 $t_0$ 会多出 $a/2$。配套的对数体积项变化方向相反，合并才可换点。
+
+单位率指数变量 $Y$ 满足 $\EE Y^2=2$，若以 $u$ 表示驻点缩放变量，驻点差的一次项应为 $\epsilon_0(2-2u)$。忽略二阶矩会错误改变这个系数。
+
+直接作浮点减法在 $n=2^{34}$、$k=n+1$、$B=\exp(-n/4)$ 时无法满足预设误差。改用高精度锚点和局部对数差后通过，保留原测试点与判据。
+
+\where{第 I 部引理 6.1、式 (11.8) 和第 13 节。数值与误差判据详见附录 B。}
+
+\newpage
+\PG{09}{边界情形与其他独立成果}{哪些结论随模型的附加条件而改变}
+
+\subt{有限性和左端点}
+对统一类，$0<\lambda\le1$ 时系数无穷。对每个指定 $k$，$\lambda\ge2$ 时系数恰为一。若规定正秩，有限性的充要条件为 $\lambda^n>\Theta_{n,k}$。这里 $\Theta_{n,k}$ 是第 VII 部式 (8.1) 的可测半径场上确界，有
+\[
+ \BB^{-1}\le\Theta_{n,k}<1 .
+\]
+固定 $k$ 时 $\BB\Theta_{n,k}$ 随 $n$ 不减。充分大 $k$ 时，对所有 $n$ 均有 $\BB\Theta_{n,k}=1$。常半径在 $k\ge3$ 时局部最优，在一、二维可找到任意小的半径扰动给出严格改进。局部与全局两种断言的维数门槛不能互换。
+
+左端的移动公式也区分量词。取 $\lambda_*\to1^+$，记 $a=2/\lambda_*^2-1,\ \beta=a/(1-a)$。当 $n\to\infty$，有
+\[
+ Q_n(a)K\sim
+ \begin{cases}
+ 2\beta/e^2, & \lambda_*=\lambda,\quad K=K_n,\ K_{n,0},\ K_n^{\rm pair},\\
+ 4\beta^2/e^2, & \lambda_*=\lambda\BB^{1/n},\quad K=K_{n,k},\ k\ge k_0 .
+ \end{cases}
+\]
+第二行的 $k_0$ 是充分大的绝对常数，实际 $\lambda$ 可以小于一。
+
+\subt{附加半正定性}
+若各水平因子的任意有限 Gram 矩阵半正定，则
+\[
+ K^+_{n,k}<\infty\iff\lambda>2^{-k/n}.
+\]
+在固定 $N$ 下，令 $\Lambda=2(\lambda/2)^{n/N}$。从右侧接近一时，$K^+_{n,k}\asymp_N(\Lambda-1)^{-(N+1)/2}$。这里给出尖锐发散阶，未给出整个子类的全部最优常数。
+
+\subt{尖锐 Young 推论与一维交叉相关}
+令 $U=(C V_N R^N D/M)^{1/n}$、$J=1-T_R/M$。对所有 $n\ge1$ 及 $0<U<\sqrt2$，
+\[
+ J\le\big[U\sqrt{1-U^2/4}\big]^n .
+\]
+均匀球在秩零达到指数。若 $J\ge\exp(-o(n))$，则 $\liminf n^{-1}\log_2(C V_N R^ND/M)\ge1/2$。此推论只对满足模型假设的数据成立。
+
+一维区间的两个复输入交叉相关还有共同平移、独立相位下的二次稳定性，最优常数为 $0.805589851920739\ldots$。Eriksson 的预印本已给出实同输入的标量值和取等轮廓。
+
+\where{第 VI 部定理 1.1、1.3，第 VII 部 §6、§8，第 IX 部定理 1.1–1.2、推论 1.3，第 X 部。}
+
+\newpage
+\PG{10}{证明、复算与已有工作}{如何验证这份研究}
+
+\subt{优先阅读哪些证明}
+\begin{tabularx}{\linewidth}{@{}p{28mm}X@{}}
+\toprule
+位置 & 应重点检查的数学问题\\
+\midrule
+第 I 部 §2–3 & 正部是否在正确的积分层次，取共同截面能否保留 $o(B)$ 误差。极小 $B$ 时先对球交体积求导。\\
+第 I 部 §5–9 & 水平标签可测且无界。球面平均的比较和两个等边三角形耦合是否吸收所有异常项。\\
+第 I 部 §10–13 & Nash 绝对误差与相对误差，稀疏分量和固定质量剖面，以及两种次项各自的适用精度。\\
+第 II–V 部 & 半轴更新余项、首谱反演、两个不同支撑相遇时的一阶比较，以及高维阈值的量词。\\
+\bottomrule
+\end{tabularx}
+
+\subt{解析证明与复算分开验收}
+复算包含 41 项基础任务和 5 项补充检查。三种算法用于曲率峰的闭区间验证。正项递推和奇数秩积分覆盖 93 组标量检查。60 个固定质量试验直接取有限球优化子并使用两套网格。浮点误差、试验输入的下界、严格算术包络是不同等级的证据。
+
+解压后按 \texttt{requirements.txt} 准备依赖。在包根目录运行
+\begin{center}
+\texttt{python -B code/run\_all.py --blas-threads 1 --exact-logs}
+\end{center}
+程序先检查校验清单，再逐项启动独立进程。另用 16 线程重复一次，各自核对对应日志。跨平台的浮点末位差异应单列。单独核对整数证书使用 \texttt{python -B code/curvature\_integer.py}，无需第三方库。
+
+\subt{如何判断研究价值}
+锐 Young 与 Nash 常数、更新变换系数和同输入区间常数均有先例。$n\ge2$ 的固定质量单输入存在性已由 Bedrossian 的一般定理覆盖。较有价值的候选新结果集中在正秩的统一相对等价式、额外曲率、Nash 判别和混合稳定性。文献比较仍可能遗漏等价表述，不能断言全球首创。
+
+\subt{作者和核验范围}
+janahesse580 发起项目、确定范围并批准公开。OpenAI Codex 开展数学研究和查新，推导并检查证明，编写和运行程序，撰写正文。英文全文含十部分。证明依赖、逐项对照和开放问题见 \texttt{docs} 目录。有限算术证书不覆盖整篇证明。
+
+\where{预印本 v1.0.0 \quad 尚未同行评审。结论仅适用于给定模型与量词。}
+\end{document}
