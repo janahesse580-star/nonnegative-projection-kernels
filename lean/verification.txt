@@ -1,0 +1,27 @@
+PASS 18 blocks, 499 ordered cells, test labels and rational endpoints agree.
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'KernelBounds.expRemainder' does not depend on any axioms
+'KernelBounds.logRemainder' does not depend on any axioms
+'KernelBounds.rootLower' does not depend on any axioms
+'KernelBounds.rootUpper' does not depend on any axioms
+'KernelBounds.leftSign' does not depend on any axioms
+'KernelBounds.rightSign' does not depend on any axioms
+'KernelBounds.tiltBin' does not depend on any axioms
+'KernelBounds.coarseFails' does not depend on any axioms
+'KernelBounds.endpoints' does not depend on any axioms
+'KernelBounds.coverCheck' does not depend on any axioms
+'KernelBounds.valueBin' does not depend on any axioms
+'KernelBounds.gridBoundaries' does not depend on any axioms
+'KernelBounds.allBlocks' does not depend on any axioms
+'KernelBounds.fullCover' does not depend on any axioms
+PASS IntegerChecks.lean 14 root axiom reports
+'Curvature.slope_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.box_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.centered_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.centered_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.negative_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.derivative_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.positive_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curvature.shifted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Curvature.lean 9 root axiom reports
