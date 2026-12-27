@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the version of the accompanying computational archive that you used."
+type: software
+title: "Sharp tail costs for nonnegative projection kernels"
+authors:
+  - name: "janahesse580"
+version: "1.0.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/janahesse580-star/nonnegative-projection-kernels"
+url: "https://github.com/janahesse580-star/nonnegative-projection-kernels/releases/tag/v1.0.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - geometric analysis
+  - nonnegative kernels
+  - sharp inequalities
+  - high-dimensional probability
+  - Gaussian operators
+  - spectral asymptotics
+  - computer-assisted proof
+preferred-citation:
+  type: article
+  title: "Sharp tail costs for nonnegative projection kernels"
+  authors:
+    - name: "janahesse580"
+  year: 2026
+  url: "https://github.com/janahesse580-star/nonnegative-projection-kernels/releases/tag/v1.0.0"
+  status: preprint

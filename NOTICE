@@ -1,0 +1,22 @@
+Sharp tail costs for nonnegative projection kernels
+Preprint and computational archive, v1.0.0, 27 December 2026
+janahesse580
+https://github.com/janahesse580-star/nonnegative-projection-kernels/releases/tag/v1.0.0
+
+Original Python and Lean programs in this distribution are offered under
+the Apache License, Version 2.0. See LICENSE.
+
+The original paper, TeX sources, documentation, figures, tables and
+certificate data are offered under the Creative Commons Attribution 4.0
+International license. Credit janahesse580, identify the release, provide
+the license link and indicate changes.
+https://creativecommons.org/licenses/by/4.0/
+
+These grants cover only rights held by the licensor. Referenced works,
+tools and libraries remain subject to their respective terms. No external
+article or third-party software distribution is included.
+
+janahesse580 initiated and directed the project and authorized publication.
+OpenAI Codex performed the mathematical development, searches, checks,
+programming, partial Lean work and drafting described in the README.
+The preprint has not been peer reviewed.
